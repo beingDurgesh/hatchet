@@ -29,6 +29,7 @@ def _make_batch_action(retry_count: int) -> Action:
         tenant_id=str(uuid4()),
         workflow_run_id=str(uuid4()),
         job_id=str(uuid4()),
+        job_name="job-name",
         job_run_id=str(uuid4()),
         task_id=str(uuid4()),
         task_run_external_id=str(uuid4()),
@@ -89,7 +90,7 @@ def test_batch_action_event_items_do_not_inherit_batch_action_retry_count() -> N
 def test_batch_action_event_preserves_item_fields() -> None:
     items = _make_items()
     event = _make_client()._build_batch_action_event(
-        _make_batch_action(action_retry_count=0),
+        _make_batch_action(retry_count=0),
         STEP_EVENT_TYPE_COMPLETED,
         items,
     )
