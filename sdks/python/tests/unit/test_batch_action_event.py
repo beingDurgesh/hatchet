@@ -1,9 +1,8 @@
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from uuid import uuid4
 
 from hatchet_sdk.clients.dispatcher.dispatcher import DispatcherClient
-from hatchet_sdk.config import ClientConfig
 from hatchet_sdk.contracts.dispatcher_pb2 import (
     STEP_EVENT_TYPE_COMPLETED,
     BatchActionEvent,
@@ -15,6 +14,9 @@ from hatchet_sdk.runnables.action import (
     BatchEventItem,
 )
 from hatchet_sdk.runnables.types import BatchMemberId
+
+if TYPE_CHECKING:
+    from hatchet_sdk.config import ClientConfig
 
 
 def _make_client() -> DispatcherClient:
